@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
-import '../domain/entities/song.dart';
+import 'package:flutter_application_11/domain/entities/song.dart';
 
 class MediaProvider extends ChangeNotifier {
   final AudioPlayer _audioPlayer = AudioPlayer();
