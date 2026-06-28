@@ -1,17 +1,16 @@
-# expense_tracker_flutter
+# Expense Tracker App
 
-A new Flutter project.
+A Flutter application to manage and track daily expenses, built as part of the Module 28 Assignment.
 
-## Getting Started
+## 🚀 Features
+- **Add Expenses:** Add daily expenses with title, amount, category, and date.
+- **View Expenses:** See all records in a clean ListView.
+- **Edit/Update:** Modify existing expense records easily.
+- **Delete Expenses:** Remove any unwanted expense.
+- **Local Storage:** Uses SharedPreferences to ensure data persists even after app restarts.
+- **Validation:** Includes form validation for secure input.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🛠️ How to Run the Project
+1. Clone this repository:
+```bash
+   git clone YOUR_REPOSITORY_LINK_HERE

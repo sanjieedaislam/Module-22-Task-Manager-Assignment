@@ -11,18 +11,17 @@ class MainBottomNavScreen extends StatefulWidget {
 }
 
 class _MainBottomNavScreenState extends State<MainBottomNavScreen> {
-  int _selectedIndex = 0; // ইনিশিয়াল ইনডেক্স New Task (0) করা হলো
+  int _selectedIndex = 0;
 
   @override
   void initState() {
     super.initState();
-    // 🚀 অ্যাপ চালু হওয়ার সাথে সাথে প্রথম ট্যাবের ডাটা লোড হবে
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _fetchCurrentTasks();
     });
   }
 
-  // সিলেক্টেড ইনডেক্স অনুযায়ী স্পেসিফিক এপিআই কল করার মেথড
   void _fetchCurrentTasks() {
     final provider = Provider.of<TaskProvider>(context, listen: false);
     if (_selectedIndex == 0) provider.fetchTasks('New');
@@ -31,7 +30,6 @@ class _MainBottomNavScreenState extends State<MainBottomNavScreen> {
     if (_selectedIndex == 3) provider.fetchTasks('Progress');
   }
 
-  // ইনডেক্স অনুযায়ী স্ক্রিনগুলোর লিস্ট এবং আপনার প্রোভাইডারের কমন tasks ডাটা সোর্স পাস করা
   List<Widget> _getScreens(TaskProvider provider) {
     return [
       _buildTaskListView(
@@ -63,7 +61,6 @@ class _MainBottomNavScreenState extends State<MainBottomNavScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // 🔄 প্রোভাইডারকে ওয়াচ করা হচ্ছে যাতে ডাটা চেঞ্জ হলে ইউআই রিফ্রেশ হয়
     final taskProvider = context.watch<TaskProvider>();
 
     return Scaffold(
@@ -113,7 +110,6 @@ class _MainBottomNavScreenState extends State<MainBottomNavScreen> {
         ),
       ),
 
-      // 🔄 রিফ্রেশ ইন্ডিকেটর সহ বডি রেন্ডার
       body: RefreshIndicator(
         onRefresh: () async {
           _fetchCurrentTasks();
@@ -147,7 +143,7 @@ class _MainBottomNavScreenState extends State<MainBottomNavScreen> {
           setState(() {
             _selectedIndex = index;
           });
-          _fetchCurrentTasks(); // ট্যাব চেঞ্জ হওয়ার সাথে সাথে ওই ট্যাবের ডাটা লোড হবে
+          _fetchCurrentTasks();
         },
         child: Container(
           color: isSelected ? const Color(0xFF00B074) : Colors.transparent,
@@ -175,21 +171,18 @@ class _MainBottomNavScreenState extends State<MainBottomNavScreen> {
     );
   }
 
-  // 🚀 প্রোভাইডার ডাটা ব্যবহারের জন্য পারফেক্টলি ফিক্সড মেথড
   Widget _buildTaskListView(
     String status,
     Color badgeColor,
     List<dynamic> taskList,
     bool isLoading,
   ) {
-    // ১. ডাটা লোড হওয়ার সময় লোডিং ইন্ডিকেটর দেখাবে
     if (isLoading) {
       return const Center(
         child: CircularProgressIndicator(color: Color(0xFF00B074)),
       );
     }
 
-    // ২. ডাটা খালি থাকলে মেসেজ দেখাবে
     if (taskList.isEmpty) {
       return const Center(
         child: Text(
@@ -199,7 +192,6 @@ class _MainBottomNavScreenState extends State<MainBottomNavScreen> {
       );
     }
 
-    // ৩. ডাটা থাকলে রেন্ডার হবে
     return Container(
       color: const Color(0xFFFAFAFA),
       child: ListView.builder(

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'sign_up_screen.dart'; // 💡 সাইন আপ স্ক্রিনটি লিংক করা হলো
+import 'sign_up_screen.dart';
 
 class SetPasswordScreen extends StatefulWidget {
   const SetPasswordScreen({super.key});
